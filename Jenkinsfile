@@ -8,18 +8,18 @@ pipeline {
         }
         stage('Build (Maven)') {
             steps {
-                bat 'mvn clean package'
+                sh 'mvn clean package'
             }
         }
         stage('Docker Build') {
             steps {
-                bat 'docker build -t gaming-analytics:%BUILD_NUMBER% -t gaming-analytics:latest .'
+                sh 'docker build -t gaming-analytics:${BUILD_NUMBER} -t gaming-analytics:latest .'
             }
         }
         stage('Run & Cleanup') {
             steps {
-                bat 'docker run --rm gaming-analytics:latest'
-                bat 'docker image prune -f'
+                sh 'docker run --rm gaming-analytics:latest'
+                sh 'docker image prune -f'
             }
         }
     }
