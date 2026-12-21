@@ -1,4 +1,3 @@
-
 package com.gaming;
 
 import java.io.IOException;
@@ -15,6 +14,14 @@ public class App {
     private static final double SUSPICIOUS_THRESHOLD = 15.0;
 
     public static void main(String[] args) {
+
+        System.out.println("   ____                  _               ");
+        System.out.println("  / ___| __ _ _ __ ___  (_)_ __   __ _   ");
+        System.out.println(" | |  _ / _` | '_ ` _ \\ | | '_ \\ / _` |  ");
+        System.out.println(" | |_| | (_| | | | | | || | | | | (_| |  ");
+        System.out.println("  \\____|\\__,_|_| |_| |_||_|_| |_|\\__, |  ");
+        System.out.println("                                 |___/   ");
+        System.out.println("  >> DEVSECOPS PIPELINE: VERIFIED & LIVE <<\n");
 
         Path file = Path.of(args.length > 0 ? args[0] : "data/matches.csv");
 
@@ -206,41 +213,4 @@ public class App {
             System.out.println("Discord notification sent!");
 
         } else {
-            System.out.println(
-                    "Discord notification failed: HTTP " +
-                    response.statusCode()
-            );
-        }
-    }
-
-    static class Player {
-
-        String name;
-        int matches;
-        int wins;
-        int kills;
-
-        Player(String name, int matches, int wins, int kills) {
-            this.name = name;
-            this.matches = matches;
-            this.wins = wins;
-            this.kills = kills;
-        }
-
-        double winRate() {
-            return (wins * 100.0) / matches;
-        }
-
-        double killsPerMatch() {
-            return (double) kills / matches;
-        }
-
-        double score() {
-
-            double killScore =
-                    Math.min(killsPerMatch(), 20.0) / 20.0 * 100;
-
-            return winRate() * 0.70 + killScore * 0.30;
-        }
-    }
-}
+            System.out.
