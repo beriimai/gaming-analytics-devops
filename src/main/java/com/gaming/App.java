@@ -213,4 +213,33 @@ public class App {
             System.out.println("Discord notification sent!");
 
         } else {
-            System.out.
+            System.out.println("Discord notification failed! Status: " + response.statusCode());
+        }
+    }
+
+    static class Player {
+        String name;
+        int matches;
+        int wins;
+        int kills;
+
+        Player(String name, int matches, int wins, int kills) {
+            this.name = name;
+            this.matches = matches;
+            this.wins = wins;
+            this.kills = kills;
+        }
+
+        double winRate() {
+            return (double) wins / matches * 100.0;
+        }
+
+        double killsPerMatch() {
+            return (double) kills / matches;
+        }
+
+        double score() {
+            return winRate() * 0.6 + killsPerMatch() * 0.4;
+        }
+    }
+}
